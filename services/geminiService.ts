@@ -6,11 +6,13 @@ const modelId = "gemini-3-flash-preview";
 
 export const generateProjectBrief = async (userIdea: string, language: string = 'ru'): Promise<AIProjectBrief> => {
   try {
-    if (!process.env.API_KEY) {
-      throw new Error("API Key is missing.");
+    const apiKey = process.env.API_KEY;
+    if (!apiKey || apiKey === 'PLACEHOLDER_API_KEY') {
+      console.warn("Gemini API Key is missing or is still set to PLACEHOLDER_API_KEY. Please set GEMINI_API_KEY in your environment variables.");
+      throw new Error("API Key is missing or invalid.");
     }
 
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey });
 
     const responseSchema = {
       type: Type.OBJECT,
