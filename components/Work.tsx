@@ -302,7 +302,7 @@ const Work: React.FC = () => {
         
         <div className="mt-32 text-center">
              <a 
-                href="https://instagram.com/zero_digital.info" 
+                href="https://www.instagram.com/zero.digital.tm/" 
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-12 py-4 border border-neutral-200 dark:border-white/20 rounded-full text-neutral-900 dark:text-white hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-all cursor-pointer z-20"

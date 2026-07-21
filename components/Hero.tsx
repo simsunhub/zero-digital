@@ -136,7 +136,7 @@ const Hero: React.FC = () => {
             </p>
 
             <a 
-                href="https://wa.me/905059192894" 
+                href="https://wa.me/905015515482" 
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-neutral-900 dark:text-white border-b border-black/30 dark:border-white/30 pb-1 hover:text-orange-500 hover:border-orange-500 transition-colors cursor-pointer z-20 font-medium animate-color-cycle"

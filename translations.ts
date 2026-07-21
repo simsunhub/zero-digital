@@ -194,7 +194,7 @@ export const translations = {
             "2. Сбор информации. Мы собираем только те данные, которые вы предоставляете нам добровольно через формы обратной связи: имя и номер телефона. Эти данные необходимы для связи с вами и обсуждения вашего проекта.",
             "3. Использование данных. Ваша информация используется исключительно для: обратной связи по вашим запросам, предоставления консультаций и подготовки коммерческих предложений. Мы не используем ваши данные для спам-рассылок.",
             "4. Защита данных. Мы принимаем все необходимые технические меры для защиты вашей личной информации от несанкционированного доступа. Мы не передаем и не продаем ваши данные третьим лицам.",
-            "5. Связь с нами. Если у вас есть вопросы по поводу использования ваших данных, вы можете связаться с нами по адресу: digital@info-zero.net"
+            "5. Связь с нами. Если у вас есть вопросы по поводу использования ваших данных, вы можете связаться с нами по адресу: zerodigital.tm.info@gmail.com"
         ],
         termsTitle: "Условия использования",
         termsContent: [
@@ -398,7 +398,7 @@ export const translations = {
             "2. Information Collection. We collect only the data you voluntarily provide to us via contact forms: name and phone number. This data is necessary to contact you and discuss your project.",
             "3. Use of Data. Your information is used solely for: responding to your inquiries, providing consultations, and preparing business proposals. We do not use your data for spam.",
             "4. Data Protection. We implement all necessary technical measures to protect your personal information from unauthorized access. We do not share or sell your data to third parties.",
-            "5. Contact Us. If you have questions regarding the use of your data, you can contact us at: digital@info-zero.net"
+            "5. Contact Us. If you have questions regarding the use of your data, you can contact us at: zerodigital.tm.info@gmail.com"
         ],
         termsTitle: "Terms of Service",
         termsContent: [
@@ -602,7 +602,7 @@ export const translations = {
             "2. Маалымат чогултуу. Биз сиз байланыш формалары аркылуу ыктыярдуу түрдө берген маалыматтарды гана чогултабыз: атыңыз жана телефон номериңиз. Бул маалыматтар сиз менен байланышуу жана долбоорду талкуулоо үчүн керек.",
             "3. Маалыматтарды колдонуу. Сиздин маалыматыңыз төмөнкү максаттарда гана колдонулат: сиздин суроолоруңузга жооп берүү, консультация берүү жана коммерциялык сунуштарды даярдоо. Биз маалыматтарыңызды спам үчүн колдонбойбуз.",
             "4. Маалыматтарды коргоо. Биз сиздин жеке маалыматыңызды уруксатсыз кирүүдөн коргоо үчүн бардык зарыл техникалык чараларды көрөбүз. Биз маалыматтарыңызды үчүнчү жактарга бербейбиз жана сатпайбыз.",
-            "5. Биз менен байланышуу. Эгерде сизде маалыматтарыңызды колдонуу боюнча суроолор болсо, биз менен digital@info-zero.net дареги аркылуу байланышсаңыз болот."
+            "5. Биз менен байланышуу. Эгерде сизде маалыматтарыңызды колдонуу боюнча суроолор болсо, биз менен zerodigital.tm.info@gmail.com дареги аркылуу байланышсаңыз болот."
         ],
         termsTitle: "Колдонуу шарттары",
         termsContent: [

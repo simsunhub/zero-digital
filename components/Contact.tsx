@@ -39,7 +39,7 @@ const Contact: React.FC = () => {
     const activeCountry = countries.find(c => c.label === selectedCountry) || countries[0];
     const fullPhone = `${activeCountry.code} ${phone}`;
     const message = `👋 Здравствуйте! Меня зовут ${name}. \n📱 Мой телефон: ${fullPhone}. \n💬 Удобно связаться через: ${method}. \n\nХочу обсудить проект с Zero Digital.`;
-    return `https://wa.me/905059192894?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/905015515482?text=${encodeURIComponent(message)}`;
   };
 
   const isValid = formData.name.trim().length > 0 && formData.phone.trim().length > 0;
@@ -152,24 +152,24 @@ const Contact: React.FC = () => {
                     <div className="space-y-6">
                         <h4 className="text-neutral-400 dark:text-neutral-500 uppercase tracking-widest text-sm font-semibold">{t.contact.contactUs}</h4>
                         
-                        <a href="tel:+905059192894" className="block group cursor-pointer z-20">
+                        <a href="tel:+905015515482" className="block group cursor-pointer z-20">
                             <div className="flex items-center gap-4 mb-2">
                                 <div className="w-10 h-10 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center group-hover:bg-orange-500 transition-colors text-neutral-900 dark:text-white">
                                     <Phone size={18} />
                                 </div>
                                 <span className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white group-hover:text-orange-500 transition-colors">
-                                    +90 505 919 28 94
+                                    +90 501 551 54 82
                                 </span>
                             </div>
                         </a>
                         
-                        <a href="mailto:digital@info-zero.net" className="block group cursor-pointer z-20">
+                        <a href="mailto:zerodigital.tm.info@gmail.com" className="block group cursor-pointer z-20">
                              <div className="flex items-center gap-4 mb-2">
                                 <div className="w-10 h-10 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center group-hover:bg-orange-500 transition-colors text-neutral-900 dark:text-white">
                                     <Mail size={18} />
                                 </div>
                                 <span className="text-xl md:text-2xl font-medium text-neutral-600 dark:text-neutral-300 group-hover:text-black dark:group-hover:text-white transition-colors">
-                                    digital@info-zero.net
+                                    zerodigital.tm.info@gmail.com
                                 </span>
                             </div>
                         </a>
@@ -179,7 +179,7 @@ const Contact: React.FC = () => {
                         <h4 className="text-neutral-400 dark:text-neutral-500 uppercase tracking-widest text-sm font-semibold">{t.contact.socials}</h4>
                         <div className="flex flex-wrap gap-4">
                             <a 
-                                href="https://wa.me/905059192894" 
+                                href="https://wa.me/905015515482" 
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-3 px-6 py-4 bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-white rounded-lg hover:bg-[#25D366] hover:text-white transition-colors group cursor-pointer z-20"
@@ -188,7 +188,7 @@ const Contact: React.FC = () => {
                                 <span className="font-medium">Whatsapp</span>
                             </a>
                             <a 
-                                href="https://instagram.com/zero_digital.info" 
+                                href="https://www.instagram.com/zero.digital.tm/" 
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-3 px-6 py-4 bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-white rounded-lg hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 hover:text-white transition-all group cursor-pointer z-20"
@@ -197,7 +197,7 @@ const Contact: React.FC = () => {
                                 <span className="font-medium">Instagram</span>
                             </a>
                             <a 
-                                href="https://t.me/+905059192894" 
+                                href="https://t.me/+905015515482" 
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-3 px-6 py-4 bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-white rounded-lg hover:bg-[#229ED9] hover:text-white transition-colors group cursor-pointer z-20"

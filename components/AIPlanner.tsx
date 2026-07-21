@@ -32,7 +32,7 @@ const AIPlanner: React.FC = () => {
   const getWhatsAppUrl = () => {
     if (!result) return '#';
     const message = `🚀 *New AI Brief Request*\n\n📌 *Idea:* ${idea}\n\n📝 *Summary:* ${result.summary}\n\n🛠 *Stack:* ${result.technologies.join(', ')}\n\n⏱ *Estimate:* ${result.estimatedTimeline}`;
-    return `https://wa.me/905059192894?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/905015515482?text=${encodeURIComponent(message)}`;
   };
 
   return (
