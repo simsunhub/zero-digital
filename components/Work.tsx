@@ -25,7 +25,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 //
 // 2. Кликните на созданную вкладку в вашем браузере и скопируйте число в самом конце URL после "gid=" (например: gid=145789234).
 // 3. Вставьте ID таблицы и GID новой вкладки ниже:
-const SPREADSHEET_ID = '1RXVBYp2tKys2Z8VVp6taGn8enZqgAh4rNPc3weT0GFM'; 
+const SPREADSHEET_ID = '1mZz0344RMs-UEoyb5cTD4fSPQcMGFPWK75RH6ThiBYQ'; 
 const PROJECTS_GID = '0'; // Использовать первую вкладку (Лист1) таблицы портфолио
 
 interface RealProject {
@@ -130,24 +130,24 @@ const Work: React.FC = () => {
           return idx !== -1 ? idx : defaultIdx;
         };
 
-        const titleRuIdx = getIndex(['title ru', 'title', 'название ru', 'название'], 0);
-        const titleEnIdx = getIndex(['title en', 'название en'], titleRuIdx);
-        const titleKgIdx = getIndex(['title kg', 'название kg'], titleRuIdx);
+        const titleRuIdx = getIndex(['title ru', 'title_ru', 'title', 'название ru', 'название'], 0);
+        const titleEnIdx = getIndex(['title en', 'title_en', 'название en'], titleRuIdx);
+        const titleKgIdx = getIndex(['title kg', 'title_kg', 'название kg'], titleRuIdx);
         
-        const clientRuIdx = getIndex(['client ru', 'client', 'клиент ru', 'клиент'], 1);
-        const clientEnIdx = getIndex(['client en', 'клиент en'], clientRuIdx);
-        const clientKgIdx = getIndex(['client kg', 'клиент kg'], clientRuIdx);
+        const clientRuIdx = getIndex(['client ru', 'client_ru', 'client', 'клиент ru', 'клиент'], 1);
+        const clientEnIdx = getIndex(['client en', 'client_en', 'клиент en'], clientRuIdx);
+        const clientKgIdx = getIndex(['client kg', 'client_kg', 'клиент kg'], clientRuIdx);
 
-        const categoryRuIdx = getIndex(['category ru', 'category', 'категория ru', 'категория'], 2);
-        const categoryEnIdx = getIndex(['category en', 'категория en'], categoryRuIdx);
-        const categoryKgIdx = getIndex(['category kg', 'категория kg'], categoryRuIdx);
+        const categoryRuIdx = getIndex(['category ru', 'category_ru', 'category', 'категория ru', 'категория'], 2);
+        const categoryEnIdx = getIndex(['category en', 'category_en', 'категория en'], categoryRuIdx);
+        const categoryKgIdx = getIndex(['category kg', 'category_kg', 'категория kg'], categoryRuIdx);
 
-        const descRuIdx = getIndex(['description ru', 'description', 'описание ru', 'описание'], 3);
-        const descEnIdx = getIndex(['description en', 'описание en'], descRuIdx);
-        const descKgIdx = getIndex(['description kg', 'описание kg'], descRuIdx);
+        const descRuIdx = getIndex(['description ru', 'description_ru', 'description', 'описание ru', 'описание'], 3);
+        const descEnIdx = getIndex(['description en', 'description_en', 'описание en'], descRuIdx);
+        const descKgIdx = getIndex(['description kg', 'description_kg', 'описание kg'], descRuIdx);
 
         const imageIdx = getIndex(['image url', 'image_url', 'image', 'картинка'], 4);
-        const urlIdx = getIndex(['project url', 'project_url', 'link', 'ссылка'], 5);
+        const urlIdx = getIndex(['project url', 'project_url', 'link', 'ссылка', 'case_link', 'case link'], 5);
 
         // Маппим данные
         const mappedProjects: RealProject[] = parsedData
