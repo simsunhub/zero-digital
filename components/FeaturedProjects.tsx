@@ -68,7 +68,26 @@ const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ projects, onNavigat
     };
   }, [featured.length]);
 
-  if (!activeProject) return null;
+  if (!activeProject) {
+    return (
+      <section id="work" className="wrap projects-split" aria-busy="true">
+        <div className="projects-split__side">
+          <div className="projects-split__title-group">
+            <h2 className="t4">{t.projects.title}</h2>
+            <div style={{ height: '28px', width: '160px', borderRadius: '6px', background: 'var(--c-card)', marginTop: '8px' }} />
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '24px' }}>
+            <div style={{ height: '14px', width: '90%', borderRadius: '4px', background: 'var(--c-card)' }} />
+            <div style={{ height: '14px', width: '72%', borderRadius: '4px', background: 'var(--c-card)' }} />
+          </div>
+        </div>
+        <div className="projects-split__main">
+          <div className="project-card" style={{ background: 'var(--c-card)' }} />
+          <div className="project-card" style={{ background: 'var(--c-card)' }} />
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="work" className="wrap projects-split">

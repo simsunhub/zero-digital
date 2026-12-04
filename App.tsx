@@ -13,6 +13,7 @@ import CasesPage from './components/CasesPage';
 import CaseStudyPage from './components/CaseStudyPage';
 import AboutPage from './components/AboutPage';
 import {
+  getInitialCachedProjects,
   fetchProjectsFromSheet,
   buildLocalizedProjects,
   fetchReviewsFromSheet,
@@ -62,7 +63,12 @@ const AppShell: React.FC = () => {
   const [route, setRoute] = useState<RouteView>(() => parseHashRoute());
   const [transitionStage, setTransitionStage] = useState<'idle' | 'leaving' | 'entering'>('entering');
   const [sweepKey, setSweepKey] = useState(0);
-  const [rawProjects, setRawProjects] = useState<Awaited<ReturnType<typeof fetchProjectsFromSheet>>>([]);
+  const [rawProjects, setRawProjects] = useState<Awaited<ReturnType<typeof fetchProjectsFromSheet>>>(
+    () => getInitialCachedProjects()
+  );
+  const [projectsLoading, setProjectsLoading] = useState<boolean>(
+    () => getInitialCachedProjects().length === 0
+  );
   const [rawReviews, setRawReviews] = useState<Awaited<ReturnType<typeof fetchReviewsFromSheet>>>([]);
   const [rawTeam, setRawTeam] = useState<Awaited<ReturnType<typeof fetchTeamFromSheet>>>([]);
   const [inquiryContext, setInquiryContext] = useState<InquiryContext | null>(null);
@@ -70,7 +76,11 @@ const AppShell: React.FC = () => {
   const transitionTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    fetchProjectsFromSheet().then(setRawProjects);
+    fetchProjectsFromSheet()
+      .then((data) => {
+        if (data.length > 0) setRawProjects(data);
+      })
+      .finally(() => setProjectsLoading(false));
     fetchReviewsFromSheet().then(setRawReviews);
     fetchTeamFromSheet().then(setRawTeam);
   }, []);
@@ -179,7 +189,7 @@ const AppShell: React.FC = () => {
     [route]
   );
 
-  const projects = buildLocalizedProjects(rawProjects, language);
+  const projects = buildLocalizedProjects(rawProjects, language, projectsLoading);
   const reviews = buildLocalizedReviews(rawReviews, language);
   const team = buildLocalizedTeam(rawTeam, language);
 

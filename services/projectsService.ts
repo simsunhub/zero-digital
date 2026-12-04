@@ -95,17 +95,33 @@ interface RawSheetProject {
   projectUrl: string;
 }
 
+const PROJECTS_CACHE_KEY = 'zd_sheet_projects_v1';
 let cachedSheetProjects: RawSheetProject[] | null = null;
 
-export async function fetchProjectsFromSheet(): Promise<RawSheetProject[]> {
+export function getInitialCachedProjects(): RawSheetProject[] {
   if (cachedSheetProjects) return cachedSheetProjects;
+  try {
+    const raw = localStorage.getItem(PROJECTS_CACHE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      cachedSheetProjects = parsed;
+      return parsed;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return [];
+}
+
+export async function fetchProjectsFromSheet(): Promise<RawSheetProject[]> {
   try {
     const url = `https://docs.google.com/spreadsheets/d/${PROJECTS_SPREADSHEET_ID}/export?format=csv&gid=${PROJECTS_GID}`;
     const response = await fetch(url);
     if (!response.ok) throw new Error('Network error');
     const csvText = await response.text();
     const parsedData = parseCSV(csvText);
-    if (parsedData.length < 2) return [];
+    if (parsedData.length < 2) return cachedSheetProjects || [];
 
     const headers = parsedData[0].map((h) => h.trim().toLowerCase());
     const getIndex = (names: string[], def: number) => {
@@ -153,16 +169,27 @@ export async function fetchProjectsFromSheet(): Promise<RawSheetProject[]> {
       }))
       .filter((item) => item.title_ru !== '' && !/^(скоро|coming soon)$/i.test(item.title_ru));
 
-    cachedSheetProjects = mapped;
+    if (mapped.length > 0) {
+      cachedSheetProjects = mapped;
+      try {
+        localStorage.setItem(PROJECTS_CACHE_KEY, JSON.stringify(mapped));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
     return mapped;
   } catch {
-    return [];
+    return cachedSheetProjects || [];
   }
 }
 
-export function buildLocalizedProjects(raw: RawSheetProject[], language: Language): ProjectCase[] {
+export function buildLocalizedProjects(
+  raw: RawSheetProject[],
+  language: Language,
+  isLoading = false
+): ProjectCase[] {
   const fallbacks = translations[language].projects.fallbackItems;
-  if (!raw || raw.length === 0) return fallbacks;
+  if (!raw || raw.length === 0) return isLoading ? [] : fallbacks;
 
   const sheetMapped: ProjectCase[] = raw.map((item, idx) => {
     const template = fallbacks[idx % fallbacks.length];
