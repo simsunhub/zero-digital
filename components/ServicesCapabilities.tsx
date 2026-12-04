@@ -8,26 +8,6 @@ interface ServicesCapabilitiesProps {
   onSelectService: (ctx: InquiryContext) => void;
 }
 
-const PARTNERS = [
-  { name: 'Nomads Area', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/nomad.svg' },
-  { name: 'Aba Vent', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/aba.svg' },
-  { name: 'Aadam', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/aadam.svg' },
-  { name: 'Adilet', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/adilet.svg' },
-  { name: 'Auto Hub', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/autohub.svg' },
-  { name: 'Dem X', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/dem.svg' },
-  { name: 'Dilgir', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/dilgir.svg' },
-  { name: 'Elite', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/elite.svg' },
-  { name: 'Gulin', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/gulin.svg' },
-  { name: 'Icar', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/icar.svg' },
-  { name: 'Kochmon', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/kochmon.svg' },
-  { name: 'Moon', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/moon.svg' },
-  { name: 'Nefes', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/nefes.svg' },
-  { name: 'Ozgoruu', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/ozgoruu.svg' },
-  { name: 'Rabat', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/rabat.svg' },
-  { name: 'Tulpar', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/tulpar.svg' },
-  { name: 'Uni', url: 'https://cdn.jsdelivr.net/gh/simsunhub/zero-assets@main/logos/uni.svg' },
-];
-
 const ServicesCapabilities: React.FC<ServicesCapabilitiesProps> = ({
   onNavigate,
   onSelectService,
@@ -151,20 +131,6 @@ const ServicesCapabilities: React.FC<ServicesCapabilitiesProps> = ({
               </div>
             ))}
           </div>
-        </div>
-      </div>
-
-      <div className="clients-marquee" aria-label="Clients">
-        <div className="clients-track">
-          {[...PARTNERS, ...PARTNERS].map((partner, index) => (
-            <img
-              key={`${partner.name}-${index}`}
-              src={partner.url}
-              alt={partner.name}
-              className="client-logo"
-              loading="eager"
-            />
-          ))}
         </div>
       </div>
     </section>
