@@ -397,18 +397,18 @@ const TEMPLATE_TEAM: RawSheetTeamMember[] = [
   },
   {
     id: 'team-3',
-    name_ru: 'Айдана Токтогулова',
-    name_en: 'Aidana Toktogulova',
-    name_kg: 'Айдана Токтогулова',
-    role_ru: 'Арт-директор\nUI/UX Lead',
-    role_en: 'Art Director\nUI/UX Lead',
-    role_kg: 'Арт-директор\nUI/UX Lead',
+    name_ru: 'Радбек Ильясов',
+    name_en: 'Radbek Iliasov',
+    name_kg: 'Радбек Ильясов',
+    role_ru: 'Фронтенд-разработчик\nFrontend Developer',
+    role_en: 'Frontend Developer\nWeb UI Engineer',
+    role_kg: 'Фронтенд-иштеп чыгуучу\nFrontend Developer',
     bio_ru:
-      'Создаёт интерфейсы сложных SaaS-платформ, мобильных приложений и компонентные дизайн-системы в Figma.||Соединяет визуальную айдентику с инженерными дизайн-токенами для быстрой передачи в разработку.||Проводит UX-аудит и прототипирование ключевых сценариев на первой неделе проекта.',
+      'Разрабатывает быстрые, отзывчивые веб-интерфейсы и сложные клиентские приложения на React, Next.js и TypeScript.||Превращает дизайн-системы в чистый модульный код с плавными анимациями и идеальной адаптивностью под любые экраны.||Оптимизирует скорость загрузки, производительность и удобство взаимодействия на каждом шаге пользователя.',
     bio_en:
-      'Designs complex SaaS interfaces, mobile apps, and scalable component systems in Figma.||Bridges brand identity with engineering design tokens for frictionless developer handoff.||Delivers interactive UX prototypes and user flow validation in week one.',
+      'Builds fast, responsive web interfaces and complex client applications with React, Next.js, and TypeScript.||Translates design systems into clean, modular code with fluid motion and pixel-accurate responsiveness across devices.||Optimizes load speed, Core Web Vitals, and interaction clarity across every user flow.',
     bio_kg:
-      'Татаал SaaS-платформалардын, мобилдик тиркемелердин интерфейстерин жана Figma дизайн-системаларын түзөт.||Визуалдык айдентиканы инженердик дизайн-токендер менен айкалыштырат.||Долбоордун биринчи аптасында эле интерактивдүү UX-прототип даярдайт.',
+      'React, Next.js жана TypeScript негизинде тез, ыңгайлуу веб-интерфейстерди жана татаал кардар тиркемелерин иштеп чыгат.||Дизайн-системаларды таза модулдук кодго айлантып, бардык экрандарга так ылайыкташтырат.||Жүктөө ылдамдыгын, өндүрүмдүүлүктү жана колдонуучунун ыңгайлуулугун эң жогорку деңгээлге жеткирет.',
     photoUrl: '/assets/team-3.jpg',
     handle: 'zero.digital.tm',
     socialUrl: 'https://www.instagram.com/zero.digital.tm/',
