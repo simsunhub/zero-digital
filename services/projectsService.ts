@@ -335,11 +335,12 @@ const TEAM_SPREADSHEET_ID =
 const TEAM_GID =
   (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_TEAM_GID || '';
 
+const TEAM_PHOTO_VERSION = '20261205';
+
 const FALLBACK_TEAM_PHOTOS = [
-  '/assets/team-1.jpg',
-  '/assets/team-2.jpg',
-  '/assets/team-3.jpg',
-  '/assets/team-4.jpg',
+  `/assets/team-1.jpg?v=${TEAM_PHOTO_VERSION}`,
+  `/assets/team-2.jpg?v=${TEAM_PHOTO_VERSION}`,
+  `/assets/team-3.jpg?v=${TEAM_PHOTO_VERSION}`,
 ];
 
 interface RawSheetTeamMember {
@@ -373,7 +374,7 @@ const TEMPLATE_TEAM: RawSheetTeamMember[] = [
       'Co-founder of Zero Digital. Leads product strategy, AI architecture, and digital product launches for ambitious businesses.||Bridges business metrics, engineering craft, and editorial design inside one unified team.||Personally oversees flagship engagements from initial scoping and prototype to commercial release.',
     bio_kg:
       'Zero Digital студиясынын тең негиздөөчүсү. Бизнес үчүн продукт стратегиясына, AI-архитектурага жана санарип чечимдерди ишке киргизүүгө жооп берет.||Бизнес-метрикаларды, инженерияны жана заманбап дизайнды бирдиктүү командада айкалыштырат.||Негизги долбоорлорду биринчи брифингден жана прототиптен коммерциялык релизге чейин жеке өзү көзөмөлдөйт.',
-    photoUrl: '/assets/team-1.jpg',
+    photoUrl: `/assets/team-1.jpg?v=${TEAM_PHOTO_VERSION}`,
     handle: 'zero.digital.tm',
     socialUrl: 'https://www.instagram.com/zero.digital.tm/',
   },
@@ -391,7 +392,7 @@ const TEMPLATE_TEAM: RawSheetTeamMember[] = [
       'Builds fast iOS and Android mobile applications paired with resilient backend architecture.||Specializes in mobile engineering, API design, databases, and secure payment & CRM integrations.||Ensures reliable performance under load and seamless sync between mobile clients and servers.',
     bio_kg:
       'iOS жана Android үчүн тез мобилдик тиркемелерди жана туруктуу сервердик архитектураны иштеп чыгат.||Мобилдик иштеп чыгуу, API долбоорлоо, маалымат базалары жана төлөм интеграциялары боюнча адис.||Жүктөмдө сервистердин туруктуу иштешин жана тиркеме менен бэкенддин так синхронизациясын камсыздайт.',
-    photoUrl: '/assets/team-2.jpg',
+    photoUrl: `/assets/team-2.jpg?v=${TEAM_PHOTO_VERSION}`,
     handle: 'zero.digital.tm',
     socialUrl: 'https://t.me/+905015515482',
   },
@@ -409,7 +410,7 @@ const TEMPLATE_TEAM: RawSheetTeamMember[] = [
       'Builds fast, responsive web interfaces and complex client applications with React, Next.js, and TypeScript.||Translates design systems into clean, modular code with fluid motion and pixel-accurate responsiveness across devices.||Optimizes load speed, Core Web Vitals, and interaction clarity across every user flow.',
     bio_kg:
       'React, Next.js жана TypeScript негизинде тез, ыңгайлуу веб-интерфейстерди жана татаал кардар тиркемелерин иштеп чыгат.||Дизайн-системаларды таза модулдук кодго айлантып, бардык экрандарга так ылайыкташтырат.||Жүктөө ылдамдыгын, өндүрүмдүүлүктү жана колдонуучунун ыңгайлуулугун эң жогорку деңгээлге жеткирет.',
-    photoUrl: '/assets/team-3.jpg',
+    photoUrl: `/assets/team-3.jpg?v=${TEAM_PHOTO_VERSION}`,
     handle: 'zero.digital.tm',
     socialUrl: 'https://www.instagram.com/zero.digital.tm/',
   },
