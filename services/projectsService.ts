@@ -46,12 +46,32 @@ const FALLBACK_IMAGES = [
 
 function sanitizeImageUrl(url: string, fallbackIndex: number): string {
   const trimmed = (url || '').trim();
-  if (!trimmed) return FALLBACK_IMAGES[fallbackIndex % FALLBACK_IMAGES.length];
+  const fallback = FALLBACK_IMAGES[fallbackIndex % FALLBACK_IMAGES.length];
+  if (!trimmed) return fallback;
   // Guard known broken GitHub blob typo ("Wallper.jpg") from the sheet
   if (trimmed.includes('Wallper.jpg') || trimmed.includes('/blob/main/')) {
-    return FALLBACK_IMAGES[fallbackIndex % FALLBACK_IMAGES.length];
+    return fallback;
   }
-  return trimmed;
+  if (trimmed.startsWith('/assets/')) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:') return parsed.toString();
+  } catch {
+    return fallback;
+  }
+  return fallback;
+}
+
+function sanitizeExternalUrl(url: string, fallback: string): string {
+  const trimmed = (url || '').trim();
+  if (!trimmed || trimmed === '#') return fallback;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:') return parsed.toString();
+  } catch {
+    return fallback;
+  }
+  return fallback;
 }
 
 function slugify(input: string, fallbackId: string): string {
@@ -210,7 +230,7 @@ export function buildLocalizedProjects(
       description: description || template.description,
       imageUrl: sanitizeImageUrl(item.imageUrl, idx),
       fallbackImage: FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length],
-      projectUrl: item.projectUrl && item.projectUrl !== '#' ? item.projectUrl : template.projectUrl,
+      projectUrl: sanitizeExternalUrl(item.projectUrl, template.projectUrl),
     };
   });
 
@@ -495,7 +515,7 @@ export function buildLocalizedTeam(
       photoUrl: m.photoUrl ? sanitizeImageUrl(m.photoUrl, idx) : fallbackPhoto,
       fallbackPhoto,
       handle: m.handle || 'zero.digital.tm',
-      socialUrl: m.socialUrl || 'https://www.instagram.com/zero.digital.tm/',
+      socialUrl: sanitizeExternalUrl(m.socialUrl, 'https://www.instagram.com/zero.digital.tm/'),
     };
   });
 }

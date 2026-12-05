@@ -1,7 +1,4 @@
-import { GoogleGenAI, Type } from '@google/genai';
 import { AIProjectBrief } from '../types';
-
-const modelId = 'gemini-2.5-flash';
 
 function buildSmartFallbackBrief(userIdea: string, language: string): AIProjectBrief {
   const lower = userIdea.toLowerCase();
@@ -110,59 +107,28 @@ export const generateProjectBrief = async (
   userIdea: string,
   language: string = 'ru'
 ): Promise<AIProjectBrief> => {
+  const safeIdea = userIdea.trim().slice(0, 500);
   try {
-    const viteKey = (import.meta as unknown as { env?: Record<string, string> }).env
-      ?.VITE_GEMINI_API_KEY;
-    const apiKey = viteKey || process.env.API_KEY;
-    if (!apiKey || apiKey === 'PLACEHOLDER_API_KEY' || apiKey === 'undefined') {
-      // Graceful architectural fallback when running without an exposed client key
-      await new Promise((r) => setTimeout(r, 650));
-      return buildSmartFallbackBrief(userIdea, language);
-    }
-
-    const ai = new GoogleGenAI({ apiKey });
-
-    const responseSchema = {
-      type: Type.OBJECT,
-      properties: {
-        summary: { type: Type.STRING, description: 'Concise technical & product executive summary.' },
-        technologies: {
-          type: Type.ARRAY,
-          items: { type: Type.STRING },
-          description: 'Recommended production tech stack.',
-        },
-        estimatedTimeline: { type: Type.STRING, description: 'Estimated MVP timeline (e.g., 4-6 weeks).' },
-        estimatedBudget: { type: Type.STRING, description: 'Realistic Central Asia studio MVP budget range in USD (typically $450-$2,500).' },
-        keyFeatures: {
-          type: Type.ARRAY,
-          items: { type: Type.STRING },
-          description: '4 to 6 concrete MVP deliverables.',
-        },
-      },
-      required: ['summary', 'technologies', 'estimatedTimeline', 'keyFeatures'],
-    };
-
-    const targetLang = language === 'kg' ? 'Kyrgyz' : language === 'en' ? 'English' : 'Russian';
-
-    const result = await ai.models.generateContent({
-      model: modelId,
-      contents: `You are a Principal Solutions Architect at Zero Digital (Central Asia IT studio in Bishkek/Istanbul building IT products, AI systems, mobile & web apps). Analyze this project idea and produce a concise, realistic MVP brief with Central Asia market pricing:\n\n"${userIdea}"`,
-      config: {
-        responseMimeType: 'application/json',
-        responseSchema,
-        systemInstruction: `Respond strictly in ${targetLang}. Keep tone crisp, engineering-focused, and practical.`,
-      },
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+    const response = await fetch('/api/brief', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idea: safeIdea, language }),
+      signal: controller.signal,
     });
+    window.clearTimeout(timeoutId);
 
-    const rawText = (result.text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
-    if (!rawText) return buildSmartFallbackBrief(userIdea, language);
-    const parsed = JSON.parse(rawText) as AIProjectBrief;
-    if (!parsed.summary || !Array.isArray(parsed.technologies) || !Array.isArray(parsed.keyFeatures)) {
-      return buildSmartFallbackBrief(userIdea, language);
+    if (response.ok) {
+      const parsed = (await response.json()) as AIProjectBrief;
+      if (parsed.summary && Array.isArray(parsed.technologies) && Array.isArray(parsed.keyFeatures)) {
+        return parsed;
+      }
     }
-    return parsed;
-  } catch (error) {
-    console.warn('Gemini fallback activated:', error);
-    return buildSmartFallbackBrief(userIdea, language);
+  } catch {
+    // Fall through to deterministic architectural brief
   }
+
+  await new Promise((r) => setTimeout(r, 450));
+  return buildSmartFallbackBrief(safeIdea, language);
 };
