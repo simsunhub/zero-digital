@@ -413,24 +413,6 @@ const TEMPLATE_TEAM: RawSheetTeamMember[] = [
     handle: 'zero.digital.tm',
     socialUrl: 'https://www.instagram.com/zero.digital.tm/',
   },
-  {
-    id: 'team-4',
-    name_ru: 'Тимур Асанов',
-    name_en: 'Timur Asanov',
-    name_kg: 'Тимур Асанов',
-    role_ru: 'Lead Engineer\nWeb & Mobile',
-    role_en: 'Lead Engineer\nWeb & Mobile',
-    role_kg: 'Lead Engineer\nWeb & Mobile',
-    bio_ru:
-      'Руководит фронтенд- и мобильной разработкой на React, Next.js, TypeScript и Flutter.||Выстраивает CI/CD-процессы, еженедельные демо-релизы и строгий контроль производительности.||Обеспечивает 99.9% стабильности и быструю загрузку продуктов под реальной нагрузкой.',
-    bio_en:
-      'Leads web and mobile engineering across React, Next.js, TypeScript, and Flutter.||Runs CI/CD pipelines, weekly demo builds, and strict Core Web Vitals optimization.||Delivers 99.9% uptime and fast performance under real production traffic.',
-    bio_kg:
-      'React, Next.js, TypeScript жана Flutter багыттары боюнча веб жана мобилдик иштеп чыгууну жетектейт.||CI/CD процесстерин, апта сайын демо-релиздерди жана өндүрүмдүүлүктү көзөмөлдөйт.||Реалдуу жүктөмдө 99.9% туруктуулукту жана тез иштөөнү камсыздайт.',
-    photoUrl: '/assets/team-4.jpg',
-    handle: 'zero.digital.tm',
-    socialUrl: 'https://t.me/+905015515482',
-  },
 ];
 
 let cachedSheetTeam: RawSheetTeamMember[] | null = null;
