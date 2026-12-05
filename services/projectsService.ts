@@ -361,9 +361,9 @@ interface RawSheetTeamMember {
 const TEMPLATE_TEAM: RawSheetTeamMember[] = [
   {
     id: 'team-1',
-    name_ru: 'Сыймык Суйунбек',
-    name_en: 'Syimyk Suiunbek',
-    name_kg: 'Сыймык Сүйүнбек',
+    name_ru: 'Сыймык Суйунбеков',
+    name_en: 'Syimyk Suiunbekov',
+    name_kg: 'Сыймык Сүйүнбеков',
     role_ru: 'Сооснователь\nProduct & AI Director',
     role_en: 'Co-founder\nProduct & AI Director',
     role_kg: 'Тең негиздөөчү\nProduct & AI Director',
