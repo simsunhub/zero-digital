@@ -3,7 +3,6 @@ import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { InquiryContext, RouteView } from '../types';
 import LegalModal from './LegalModal';
-import ZeroLogo from './ZeroLogo';
 
 interface FooterContactProps {
   onNavigate: (view: RouteView, sectionId?: string) => void;
@@ -532,10 +531,7 @@ const FooterContact: React.FC<FooterContactProps> = ({
             gap: '12px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <ZeroLogo height={13} color="#78736b" />
-            <span className="t19 op-3">{t.footer.copyright}</span>
-          </div>
+          <span className="t19 op-3">{t.footer.copyright}</span>
           <span className="t21 op-3">Web · Mobile · AI · Design</span>
         </div>
       </div>

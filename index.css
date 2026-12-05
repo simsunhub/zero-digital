@@ -1024,12 +1024,15 @@ div[id] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 40px;
-  padding: 0 16px;
+  min-height: 40px;
+  height: auto;
+  padding: 10px 16px;
   border-radius: var(--r-control);
   background: var(--c-card);
   border: 1px solid transparent;
   font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
   color: var(--c-text-2);
   transition: background-color var(--t-fast) var(--ease),
     color var(--t-fast) var(--ease),

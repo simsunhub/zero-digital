@@ -55,8 +55,15 @@ const ProductLab: React.FC<ProductLabProps> = ({ onAttachContext, onNavigate }) 
   const [scaleId, setScaleId] = useState('mvp');
 
   const [idea, setIdea] = useState('');
+  const [selectedPresetIdx, setSelectedPresetIdx] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [brief, setBrief] = useState<AIProjectBrief | null>(null);
+
+  useEffect(() => {
+    if (selectedPresetIdx !== null && t.lab.ai.presets[selectedPresetIdx]) {
+      setIdea(t.lab.ai.presets[selectedPresetIdx]);
+    }
+  }, [language, selectedPresetIdx, t.lab.ai.presets]);
 
   const toggleModule = (id: string) => {
     setSelectedModules((prev) =>
@@ -292,12 +299,15 @@ const ProductLab: React.FC<ProductLabProps> = ({ onAttachContext, onNavigate }) 
               {!brief ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                   <div className="quiet-options">
-                    {t.lab.ai.presets.map((preset) => (
+                    {t.lab.ai.presets.map((preset, idx) => (
                       <button
-                        key={preset}
+                        key={idx}
                         type="button"
-                        className={`quiet-option ${idea === preset ? 'quiet-option--active' : ''}`}
-                        onClick={() => setIdea(preset)}
+                        className={`quiet-option ${selectedPresetIdx === idx || idea === preset ? 'quiet-option--active' : ''}`}
+                        onClick={() => {
+                          setSelectedPresetIdx(idx);
+                          setIdea(preset);
+                        }}
                       >
                         {preset}
                       </button>
@@ -307,13 +317,16 @@ const ProductLab: React.FC<ProductLabProps> = ({ onAttachContext, onNavigate }) 
                   <textarea
                     rows={4}
                     value={idea}
-                    onChange={(e) => setIdea(e.target.value)}
+                    onChange={(e) => {
+                      setSelectedPresetIdx(null);
+                      setIdea(e.target.value);
+                    }}
                     placeholder={t.lab.ai.placeholder}
                     style={{
                       width: '100%',
                       borderRadius: 'var(--r-control)',
                       background: 'var(--c-card)',
-                      border: '1px solid var(--c-hairline)',
+                      border: 'none',
                       padding: '16px',
                       fontSize: '15px',
                       lineHeight: 1.5,
