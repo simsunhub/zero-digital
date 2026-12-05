@@ -2,17 +2,17 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { RouteView } from '../types';
 import { prefersReducedMotion } from '../utils/fluidMotion';
-import HeroGlyphCanvas from './HeroGlyphCanvas';
+import HeroGlyphCanvas, { HeroGlyphVariant } from './HeroGlyphCanvas';
 
 interface HeroStageProps {
   onNavigate: (view: RouteView, sectionId?: string) => void;
 }
 
-const SLIDE_CONFIG = [
-  { id: 'glyph', type: 'glyph' as const },
-  { id: 'saas', type: 'image' as const, src: '/assets/hero-saas.jpg' },
-  { id: 'mobile', type: 'image' as const, src: '/assets/hero-mobile.jpg' },
-  { id: 'brand', type: 'image' as const, src: '/assets/case-brand.jpg' },
+const SLIDE_CONFIG: { id: string; variant: HeroGlyphVariant }[] = [
+  { id: 'ai', variant: 'ai' },
+  { id: 'saas', variant: 'saas' },
+  { id: 'mobile', variant: 'mobile' },
+  { id: 'brand', variant: 'brand' },
 ];
 
 const SLIDE_INTERVAL_MS = 6000;
@@ -70,15 +70,7 @@ const HeroStage: React.FC<HeroStageProps> = ({ onNavigate }) => {
             className={`hero-slide ${idx === activeIndex ? 'hero-slide--active' : ''}`}
             aria-hidden={idx !== activeIndex}
           >
-            {slide.type === 'glyph' ? (
-              <HeroGlyphCanvas />
-            ) : (
-              <img
-                src={slide.src}
-                alt={t.hero.slides[idx]?.caption || 'Zero Digital IT Product'}
-                loading="eager"
-              />
-            )}
+            <HeroGlyphCanvas variant={slide.variant} active={idx === activeIndex} />
           </div>
         ))}
         <div className="hero-shade" />
