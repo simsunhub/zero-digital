@@ -29,7 +29,7 @@ const HeroGlyphCanvas: React.FC<HeroGlyphCanvasProps> = ({ variant = 'ai', activ
       ai: [' ', '.', ':', '/', '{', '}', '<', '>', '=', '0', '1'],
       saas: [' ', '.', ':', '-', '+', '|', '[', ']', '=', '#', '0'],
       mobile: [' ', '.', ':', '|', '(', ')', '/', '0', '1', '*', '+'],
-      brand: [' ', '.', ':', '+', 'x', '/', '\\', 'o', 'O', '0', '*'],
+      brand: [' ', '.', '·', ':', '-', '|', '+', '+', '+', '+'],
     };
     const chars = charSets[variant];
     const cell = 11;
@@ -196,41 +196,23 @@ const HeroGlyphCanvas: React.FC<HeroGlyphCanvasProps> = ({ variant = 'ai', activ
               }
             }
           } else {
-            // Slide 04 — Brand & Design System (Golden Ratio Circles + Architectural Crosshair)
-            const r1 = Math.abs(radial - 0.96);
-            const r2 = Math.abs(radial - 0.56);
-            const rOffset = Math.abs(Math.hypot(dx - 0.36, dy + 0.18) - 0.64);
-            const rOffset2 = Math.abs(Math.hypot(dx + 0.34, dy - 0.22) - 0.52);
-
-            if (r1 < 0.065) {
-              light = Math.max(light, (1 - r1 / 0.065) * 0.82);
+            // Slide 04 — Pure minimalist living interactive lattice grid
+            const isMajorX = x % 4 === 0;
+            const isMajorY = y % 4 === 0;
+            if (isMajorX && isMajorY) {
+              light = 0.62;
+            } else if (isMajorX || isMajorY) {
+              light = 0.24;
+            } else {
+              light = 0.09;
             }
-            if (r2 < 0.06) {
-              light = Math.max(light, (1 - r2 / 0.06) * 0.9);
-              isAccent = true;
-            }
-            if (rOffset < 0.055) {
-              light = Math.max(light, (1 - rOffset / 0.055) * 0.68);
-            }
-            if (rOffset2 < 0.055) {
-              light = Math.max(light, (1 - rOffset2 / 0.055) * 0.62);
-            }
-
-            // Architectural crosshair & 45° golden axis
-            if (radial < 1.45 && (Math.abs(dx) < 0.045 || Math.abs(dy) < 0.045)) {
-              light = Math.max(light, (1 - radial / 1.45) * 0.58);
-            }
-            if (radial < 1.1 && Math.abs(dx - dy) < 0.065) {
-              light = Math.max(light, 0.78);
-              isAccent = true;
-            }
-            if (radial < 1.9) {
-              light = Math.max(light, (1 - radial / 1.9) * 0.18);
+            if (radial < 1.8) {
+              light *= 0.55 + (1 - radial / 1.8) * 0.65;
             }
           }
 
           light *= leftFade;
-          if (light > 0.08) {
+          if (light > 0.06) {
             nextCells.push({
               x,
               y,
@@ -261,29 +243,20 @@ const HeroGlyphCanvas: React.FC<HeroGlyphCanvasProps> = ({ variant = 'ai', activ
         smoothPointer.y += (pointer.y - smoothPointer.y) * 0.28;
       }
 
-      const influenceRadius = 110;
+      const influenceRadius = variant === 'brand' ? 140 : 110;
 
       for (let i = 0; i < cells.length; i++) {
         const c = cells[i];
         const flicker = !reducedMotion && Math.sin(c.seed * 0.1 + tick * 0.45) > 0.9 ? 1 : 0;
 
-        // Subtle live wave motion tailored to each discipline
         let waveBoost = 0;
         let dynamicAccent = c.isAccent;
-        if (!reducedMotion && variant === 'saas') {
-          const pulse = Math.sin(c.dx * 3.0 - tick * 0.18);
-          if (pulse > 0.82 && Math.abs(c.dy) < 0.65) waveBoost = 0.22;
-        } else if (!reducedMotion && variant === 'mobile') {
-          const rad = Math.hypot(c.dx, c.dy);
-          const pulse = Math.sin(rad * 6.5 - tick * 0.24);
-          if (rad > 0.62 && pulse > 0.78) {
-            waveBoost = 0.28;
-            if (pulse > 0.92) dynamicAccent = true;
+        if (!reducedMotion && variant === 'brand') {
+          const wave = Math.sin((c.x * 0.16 + c.y * 0.12) - tick * 0.16);
+          if (wave > 0.72) {
+            waveBoost = (wave - 0.72) * 1.1;
+            if (wave > 0.93 && c.x % 4 === 0 && c.y % 4 === 0) dynamicAccent = true;
           }
-        } else if (!reducedMotion && variant === 'brand') {
-          const angle = Math.atan2(c.dy, c.dx);
-          const sweep = Math.sin(angle * 2 - tick * 0.14);
-          if (sweep > 0.84) waveBoost = 0.2;
         }
 
         let boost = waveBoost;
