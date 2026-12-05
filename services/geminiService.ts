@@ -60,7 +60,7 @@ function buildSmartFallbackBrief(userIdea: string, language: string): AIProjectB
     ? '5–7 жума'
     : '5–7 недель';
 
-  const budget = hasMobile ? '$3,400 – $5,200' : hasAI ? '$1,800 – $3,200' : '$2,200 – $3,800';
+  const budget = hasMobile ? '$1,400 – $2,200' : hasAI ? '$600 – $1,200' : '$900 – $1,600';
 
   if (language === 'en') {
     return {
@@ -132,7 +132,7 @@ export const generateProjectBrief = async (
           description: 'Recommended production tech stack.',
         },
         estimatedTimeline: { type: Type.STRING, description: 'Estimated MVP timeline (e.g., 4-6 weeks).' },
-        estimatedBudget: { type: Type.STRING, description: 'Rough MVP budget range in USD.' },
+        estimatedBudget: { type: Type.STRING, description: 'Realistic Central Asia studio MVP budget range in USD (typically $450-$2,500).' },
         keyFeatures: {
           type: Type.ARRAY,
           items: { type: Type.STRING },
@@ -146,7 +146,7 @@ export const generateProjectBrief = async (
 
     const result = await ai.models.generateContent({
       model: modelId,
-      contents: `You are a Principal Solutions Architect at Zero Digital (IT products, AI systems, mobile & web apps). Analyze this project idea and produce a concise, realistic MVP brief:\n\n"${userIdea}"`,
+      contents: `You are a Principal Solutions Architect at Zero Digital (Central Asia IT studio in Bishkek/Istanbul building IT products, AI systems, mobile & web apps). Analyze this project idea and produce a concise, realistic MVP brief with Central Asia market pricing:\n\n"${userIdea}"`,
       config: {
         responseMimeType: 'application/json',
         responseSchema,
