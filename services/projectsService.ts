@@ -203,13 +203,113 @@ export async function fetchProjectsFromSheet(): Promise<RawSheetProject[]> {
   }
 }
 
+function buildSuiunchuProject(language: Language): ProjectCase {
+  if (language === 'en') {
+    return {
+      id: 'suiunchu',
+      slug: 'suiunchu',
+      title: 'Suiunchu',
+      client: 'Suiunchu · Digital Invitations',
+      category: 'Web Platform · SaaS',
+      categoryKey: 'product',
+      description:
+        'Digital wedding and celebration invitation platform with 13 bespoke templates, instant personal links, multi-currency pricing, and real-time RSVP guest tracking.',
+      imageUrl: '/assets/case-suiunchu.jpg?v=20261205',
+      fallbackImage: '/assets/case-suiunchu.jpg?v=20261205',
+      projectUrl: 'https://suiunchu.com/',
+      year: '2026',
+      stack: ['React', 'TypeScript', 'Node.js', 'RSVP Engine', 'Multi-currency'],
+      metrics: [
+        { label: 'Bespoke templates', value: '13' },
+        { label: 'Setup time', value: '2 min' },
+        { label: 'Languages', value: '4' },
+      ],
+      challenge:
+        'Replace static paper and PDF invitations with an editorial, mobile-first digital experience that guests remember and respond to in one tap.',
+      solution:
+        'Built an end-to-end SaaS platform with a luxury dark-gold design system, live invitation builder, 13 designer templates, multi-language support (KGZ/RU/KZ/UZ), and live RSVP guest list.',
+      deliverables: [
+        'Product Design & UI System',
+        'Invitation Builder & Templates',
+        'Real-Time RSVP Dashboard',
+        'Multi-Language & Multi-Currency Web App',
+      ],
+    };
+  }
+
+  if (language === 'kg') {
+    return {
+      id: 'suiunchu',
+      slug: 'suiunchu',
+      title: 'Suiunchu',
+      client: 'Suiunchu · Санарип чакыруулар',
+      category: 'Веб-платформа · SaaS',
+      categoryKey: 'product',
+      description:
+        'Той, кыз узатуу жана мааракелер үчүн санарип чакыруулар платформасы: 13 автордук шаблон, 2 мүнөттө жеке шилтеме жана коноктордун онлайн RSVP тизмеси.',
+      imageUrl: '/assets/case-suiunchu.jpg?v=20261205',
+      fallbackImage: '/assets/case-suiunchu.jpg?v=20261205',
+      projectUrl: 'https://suiunchu.com/',
+      year: '2026',
+      stack: ['React', 'TypeScript', 'Node.js', 'RSVP Engine', 'Multi-currency'],
+      metrics: [
+        { label: 'Автордук шаблон', value: '13' },
+        { label: 'Даярдоо убактысы', value: '2 мин' },
+        { label: 'Тилдер', value: '4' },
+      ],
+      challenge:
+        'Кадимки кагаз жана PDF чакырууларды коноктордун эсинде кала турган, бир басуу менен жооп берүүгө мүмкүн болгон заманбап санарип сервиске алмаштыруу.',
+      solution:
+        'Кара-алтын премиум дизайн-системасы, 13 автордук шаблон, конструктор, 4 тил (KGZ/RU/KZ/UZ) жана коноктордун реалдуу убакыттагы RSVP тизмеси менен толук SaaS-платформа иштелип чыкты.',
+      deliverables: [
+        'Продукт дизайны жана UI-система',
+        'Чакыруу конструктору жана 13 шаблон',
+        'Онлайн RSVP коноктор панели',
+        'Көп тилдүү жана көп валюталуу веб-тиркеме',
+      ],
+    };
+  }
+
+  return {
+    id: 'suiunchu',
+    slug: 'suiunchu',
+    title: 'Suiunchu',
+    client: 'Suiunchu · Цифровые приглашения',
+    category: 'Веб-платформа · SaaS',
+    categoryKey: 'product',
+    description:
+      'Платформа цифровых приглашений на свадьбу, кыз узатуу и юбилеи: 13 авторских шаблонов, создание ссылки за пару минут, мультивалютность и онлайн-список гостей RSVP.',
+    imageUrl: '/assets/case-suiunchu.jpg?v=20261205',
+    fallbackImage: '/assets/case-suiunchu.jpg?v=20261205',
+    projectUrl: 'https://suiunchu.com/',
+    year: '2026',
+    stack: ['React', 'TypeScript', 'Node.js', 'RSVP Engine', 'Multi-currency'],
+    metrics: [
+      { label: 'Авторских шаблонов', value: '13' },
+      { label: 'Создание ссылки', value: '2 мин' },
+      { label: 'Языков интерфейса', value: '4' },
+    ],
+    challenge:
+      'Заменить шаблонные PDF-открытки премиальным цифровым приглашением, которое запоминается гостям и позволяет подтвердить участие в одно касание.',
+    solution:
+      'Разработали полноценную SaaS-платформу с эстетикой dark-gold, конструктором приглашений, 13 авторскими шаблонами, поддержкой 4 языков (KGZ/RU/KZ/UZ) и живым RSVP-списком гостей.',
+    deliverables: [
+      'Продуктовый дизайн и UI-система',
+      'Конструктор и 13 авторских шаблонов',
+      'Личный кабинет и RSVP-аналитика',
+      'Мультиязычное и мультивалютное веб-приложение',
+    ],
+  };
+}
+
 export function buildLocalizedProjects(
   raw: RawSheetProject[],
   language: Language,
   isLoading = false
 ): ProjectCase[] {
   const fallbacks = translations[language].projects.fallbackItems;
-  if (!raw || raw.length === 0) return isLoading ? [] : fallbacks;
+  const suiunchu = buildSuiunchuProject(language);
+  if (!raw || raw.length === 0) return isLoading ? [suiunchu] : [suiunchu, ...fallbacks];
 
   const sheetMapped: ProjectCase[] = raw.map((item, idx) => {
     const template = fallbacks[idx % fallbacks.length];
@@ -234,7 +334,11 @@ export function buildLocalizedProjects(
     };
   });
 
-  return sheetMapped;
+  const hasSuiunchuInSheet = sheetMapped.some(
+    (p) => p.projectUrl.toLowerCase().includes('suiunchu.com') || p.title.toLowerCase().includes('suiunchu')
+  );
+
+  return hasSuiunchuInSheet ? sheetMapped : [suiunchu, ...sheetMapped];
 }
 
 interface RawSheetReview {
