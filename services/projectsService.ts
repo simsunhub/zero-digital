@@ -341,18 +341,18 @@ interface RawSheetTeamMember {
 const TEMPLATE_TEAM: RawSheetTeamMember[] = [
   {
     id: 'team-1',
-    name_ru: 'Арслан Беков',
-    name_en: 'Arslan Bekov',
-    name_kg: 'Арслан Беков',
-    role_ru: 'Основатель\nProduct Director',
-    role_en: 'Founder\nProduct Director',
-    role_kg: 'Негиздөөчү\nProduct Director',
+    name_ru: 'Сыймык Суйунбек',
+    name_en: 'Syimyk Suiunbek',
+    name_kg: 'Сыймык Сүйүнбек',
+    role_ru: 'Сооснователь\nProduct & AI Director',
+    role_en: 'Co-founder\nProduct & AI Director',
+    role_kg: 'Тең негиздөөчү\nProduct & AI Director',
     bio_ru:
-      'В индустрии цифровых продуктов с 2020 года, основал Zero Digital в 2022 году.||Отвечает за продуктовую стратегию, архитектуру MVP и запуск IT-решений для клиентов из 9 стран.||Лично курирует ключевые запуски от первого брифинга до первых продаж.',
+      'Сооснователь Zero Digital. Отвечает за продуктовую стратегию, AI-архитектуру и запуск цифровых продуктов для клиентов из 9 стран.||Соединяет бизнес-метрики, инженерию и современный дизайн-подход внутри одной команды.||Лично курирует ключевые запуски от первого брифинга и прототипа до коммерческого релиза.',
     bio_en:
-      'Building digital products since 2020; founded Zero Digital in 2022.||Leads product strategy, MVP architecture, and IT launches for clients across 9 countries.||Personally oversees flagship engagements from scoping to commercial release.',
+      'Co-founder of Zero Digital. Leads product strategy, AI architecture, and digital product launches for clients across 9 countries.||Bridges business metrics, engineering craft, and editorial design inside one unified team.||Personally oversees flagship engagements from initial scoping and prototype to commercial release.',
     bio_kg:
-      '2020-жылдан бери санарип продуктулар тармагында, 2022-жылы Zero Digital студиясын негиздеген.||9 өлкөдөгү кардарлар үчүн продукт стратегиясына, MVP архитектурасына жана IT-релиздерге жооп берет.||Негизги долбоорлорду биринчи брифингден сатууга чейин жеке өзү көзөмөлдөйт.',
+      'Zero Digital студиясынын тең негиздөөчүсү. 9 өлкөдөгү кардарлар үчүн продукт стратегиясына, AI-архитектурага жана санарип релиздерге жооп берет.||Бизнес-метрикаларды, инженерияны жана заманбап дизайнды бирдиктүү командада айкалыштырат.||Негизги долбоорлорду биринчи брифингден жана прототиптен коммерциялык релизге чейин жеке өзү көзөмөлдөйт.',
     photoUrl: '/assets/team-1.jpg',
     handle: 'zero.digital.tm',
     socialUrl: 'https://www.instagram.com/zero.digital.tm/',
