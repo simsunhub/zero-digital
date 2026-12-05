@@ -348,11 +348,11 @@ const TEMPLATE_TEAM: RawSheetTeamMember[] = [
     role_en: 'Co-founder\nProduct & AI Director',
     role_kg: 'Тең негиздөөчү\nProduct & AI Director',
     bio_ru:
-      'Сооснователь Zero Digital. Отвечает за продуктовую стратегию, AI-архитектуру и запуск цифровых продуктов для клиентов из 9 стран.||Соединяет бизнес-метрики, инженерию и современный дизайн-подход внутри одной команды.||Лично курирует ключевые запуски от первого брифинга и прототипа до коммерческого релиза.',
+      'Сооснователь Zero Digital. Отвечает за продуктовую стратегию, AI-архитектуру и запуск цифровых решений для бизнеса.||Соединяет бизнес-метрики, инженерию и современный дизайн-подход внутри одной команды.||Лично курирует ключевые запуски от первого брифинга и прототипа до коммерческого релиза.',
     bio_en:
-      'Co-founder of Zero Digital. Leads product strategy, AI architecture, and digital product launches for clients across 9 countries.||Bridges business metrics, engineering craft, and editorial design inside one unified team.||Personally oversees flagship engagements from initial scoping and prototype to commercial release.',
+      'Co-founder of Zero Digital. Leads product strategy, AI architecture, and digital product launches for ambitious businesses.||Bridges business metrics, engineering craft, and editorial design inside one unified team.||Personally oversees flagship engagements from initial scoping and prototype to commercial release.',
     bio_kg:
-      'Zero Digital студиясынын тең негиздөөчүсү. 9 өлкөдөгү кардарлар үчүн продукт стратегиясына, AI-архитектурага жана санарип релиздерге жооп берет.||Бизнес-метрикаларды, инженерияны жана заманбап дизайнды бирдиктүү командада айкалыштырат.||Негизги долбоорлорду биринчи брифингден жана прототиптен коммерциялык релизге чейин жеке өзү көзөмөлдөйт.',
+      'Zero Digital студиясынын тең негиздөөчүсү. Бизнес үчүн продукт стратегиясына, AI-архитектурага жана санарип чечимдерди ишке киргизүүгө жооп берет.||Бизнес-метрикаларды, инженерияны жана заманбап дизайнды бирдиктүү командада айкалыштырат.||Негизги долбоорлорду биринчи брифингден жана прототиптен коммерциялык релизге чейин жеке өзү көзөмөлдөйт.',
     photoUrl: '/assets/team-1.jpg',
     handle: 'zero.digital.tm',
     socialUrl: 'https://www.instagram.com/zero.digital.tm/',
