@@ -379,18 +379,18 @@ const TEMPLATE_TEAM: RawSheetTeamMember[] = [
   },
   {
     id: 'team-2',
-    name_ru: 'Данияр Осмонов',
-    name_en: 'Daniyar Osmonov',
-    name_kg: 'Данияр Осмонов',
-    role_ru: 'AI-архитектор\nTech Lead',
-    role_en: 'AI Architect\nTech Lead',
-    role_kg: 'AI-архитектор\nTech Lead',
+    name_ru: 'Эрбол Жанышов',
+    name_en: 'Erbol Janyshov',
+    name_kg: 'Эрбол Жанышов',
+    role_ru: 'Мобильный разработчик\nBackend Developer',
+    role_en: 'Mobile Developer\nBackend Engineer',
+    role_kg: 'Мобилдик иштеп чыгуучу\nBackend Developer',
     bio_ru:
-      'Проектирует LLM-агентов, RAG-системы и автоматизацию поддержки в WhatsApp, Telegram и CRM.||Специализируется на Python, FastAPI, Gemini / OpenAI API и отказоустойчивой бэкенд-архитектуре.||Сокращает ручную операционную нагрузку клиентов до 40% уже в первый месяц.',
+      'Разрабатывает быстрые мобильные приложения под iOS и Android и отказоустойчивую серверную архитектуру.||Специализируется на мобильной разработке, проектировании API, базах данных и платёжных интеграциях.||Обеспечивает стабильную работу сервисов под нагрузкой и чистую синхронизацию между приложением и бэкендом.',
     bio_en:
-      'Architects LLM agents, RAG pipelines, and support automation for WhatsApp, Telegram, and CRM.||Specializes in Python, FastAPI, Gemini / OpenAI APIs, and resilient backend systems.||Helps clients cut manual operational load by up to 40% in the first month.',
+      'Builds fast iOS and Android mobile applications paired with resilient backend architecture.||Specializes in mobile engineering, API design, databases, and secure payment & CRM integrations.||Ensures reliable performance under load and seamless sync between mobile clients and servers.',
     bio_kg:
-      'WhatsApp, Telegram жана CRM үчүн LLM-агенттерди, RAG-системаларды жана автоматташтырууну долбоорлойт.||Python, FastAPI, Gemini / OpenAI API жана туруктуу бэкенд-архитектура боюнча адис.||Биринчи айда эле кардарлардын кол менен иштөө жүгүн 40% чейин азайтат.',
+      'iOS жана Android үчүн тез мобилдик тиркемелерди жана туруктуу сервердик архитектураны иштеп чыгат.||Мобилдик иштеп чыгуу, API долбоорлоо, маалымат базалары жана төлөм интеграциялары боюнча адис.||Жүктөмдө сервистердин туруктуу иштешин жана тиркеме менен бэкенддин так синхронизациясын камсыздайт.',
     photoUrl: '/assets/team-2.jpg',
     handle: 'zero.digital.tm',
     socialUrl: 'https://t.me/+905015515482',
