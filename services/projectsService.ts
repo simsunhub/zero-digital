@@ -439,7 +439,7 @@ const TEAM_SPREADSHEET_ID =
 const TEAM_GID =
   (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_TEAM_GID || '';
 
-const TEAM_PHOTO_VERSION = '20261207';
+const TEAM_PHOTO_VERSION = '20261207b';
 
 const FALLBACK_TEAM_PHOTOS = [
   `/assets/team-1.jpg?v=${TEAM_PHOTO_VERSION}`,
