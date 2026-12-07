@@ -506,15 +506,15 @@ const TEMPLATE_TEAM: RawSheetTeamMember[] = [
     name_ru: 'Радбек Ильясов',
     name_en: 'Radbek Iliasov',
     name_kg: 'Радбек Ильясов',
-    role_ru: 'Фронтенд-разработчик\nFrontend Developer',
-    role_en: 'Frontend Developer\nWeb UI Engineer',
-    role_kg: 'Фронтенд-иштеп чыгуучу\nFrontend Developer',
+    role_ru: 'Фронтенд-разработчик\nМобильный разработчик',
+    role_en: 'Frontend Developer\nMobile Developer',
+    role_kg: 'Фронтенд-иштеп чыгуучу\nМобилдик иштеп чыгуучу',
     bio_ru:
-      'Разрабатывает быстрые, отзывчивые веб-интерфейсы и сложные клиентские приложения на React, Next.js и TypeScript.||Превращает дизайн-системы в чистый модульный код с плавными анимациями и идеальной адаптивностью под любые экраны.||Оптимизирует скорость загрузки, производительность и удобство взаимодействия на каждом шаге пользователя.',
+      'Разрабатывает быстрые веб-интерфейсы и мобильные приложения под iOS и Android на React, Next.js, TypeScript и кроссплатформенных фреймворках.||Превращает дизайн-системы в чистый модульный код с плавными анимациями и идеальной адаптивностью под любые экраны и устройства.||Оптимизирует скорость загрузки, производительность и удобство взаимодействия на каждом шаге пользователя.',
     bio_en:
-      'Builds fast, responsive web interfaces and complex client applications with React, Next.js, and TypeScript.||Translates design systems into clean, modular code with fluid motion and pixel-accurate responsiveness across devices.||Optimizes load speed, Core Web Vitals, and interaction clarity across every user flow.',
+      'Builds fast web interfaces and iOS/Android mobile apps with React, Next.js, TypeScript, and modern cross-platform frameworks.||Translates design systems into clean, modular code with fluid motion and pixel-accurate responsiveness across screens and devices.||Optimizes load speed, performance, and interaction clarity across every user flow.',
     bio_kg:
-      'React, Next.js жана TypeScript негизинде тез, ыңгайлуу веб-интерфейстерди жана татаал кардар тиркемелерин иштеп чыгат.||Дизайн-системаларды таза модулдук кодго айлантып, бардык экрандарга так ылайыкташтырат.||Жүктөө ылдамдыгын, өндүрүмдүүлүктү жана колдонуучунун ыңгайлуулугун эң жогорку деңгээлге жеткирет.',
+      'React, Next.js, TypeScript жана заманбап кроссплатформа куралдары менен тез веб-интерфейстерди жана iOS/Android мобилдик тиркемелерин иштеп чыгат.||Дизайн-системаларды таза модулдук кодго айлантып, бардык экрандарга жана түзмөктөргө так ылайыкташтырат.||Жүктөө ылдамдыгын, өндүрүмдүүлүктү жана колдонуучунун ыңгайлуулугун эң жогорку деңгээлге жеткирет.',
     photoUrl: `/assets/team-3.jpg?v=${TEAM_PHOTO_VERSION}`,
     handle: 'zero.digital.tm',
     socialUrl: 'https://www.instagram.com/zero.digital.tm/',
