@@ -439,12 +439,13 @@ const TEAM_SPREADSHEET_ID =
 const TEAM_GID =
   (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_TEAM_GID || '';
 
-const TEAM_PHOTO_VERSION = '20261205';
+const TEAM_PHOTO_VERSION = '20261207';
 
 const FALLBACK_TEAM_PHOTOS = [
   `/assets/team-1.jpg?v=${TEAM_PHOTO_VERSION}`,
   `/assets/team-2.jpg?v=${TEAM_PHOTO_VERSION}`,
   `/assets/team-3.jpg?v=${TEAM_PHOTO_VERSION}`,
+  `/assets/team-4.jpg?v=${TEAM_PHOTO_VERSION}`,
 ];
 
 interface RawSheetTeamMember {
@@ -515,6 +516,24 @@ const TEMPLATE_TEAM: RawSheetTeamMember[] = [
     bio_kg:
       'React, Next.js жана TypeScript негизинде тез, ыңгайлуу веб-интерфейстерди жана татаал кардар тиркемелерин иштеп чыгат.||Дизайн-системаларды таза модулдук кодго айлантып, бардык экрандарга так ылайыкташтырат.||Жүктөө ылдамдыгын, өндүрүмдүүлүктү жана колдонуучунун ыңгайлуулугун эң жогорку деңгээлге жеткирет.',
     photoUrl: `/assets/team-3.jpg?v=${TEAM_PHOTO_VERSION}`,
+    handle: 'zero.digital.tm',
+    socialUrl: 'https://www.instagram.com/zero.digital.tm/',
+  },
+  {
+    id: 'team-4',
+    name_ru: 'Ырыскелди Дуйшонбеков',
+    name_en: 'Yryskeldi Duishonbekov',
+    name_kg: 'Ырыскелди Дүйшөнбеков',
+    role_ru: '3D-архитектор\nДизайнер',
+    role_en: '3D Architect\nDesigner',
+    role_kg: '3D-архитектор\nДизайнер',
+    bio_ru:
+      'Создаёт фотореалистичную 3D-архитектуру, пространственные концепты и визуальный дизайн для цифровых и архитектурных проектов.||Соединяет архитектурное мышление, работу со светом и материалами с современной продуктовой эстетикой.||Отвечает за 3D-визуализацию, арт-направление и выразительную визуальную подачу бренда.',
+    bio_en:
+      'Creates photorealistic 3D architecture, spatial concepts, and visual design for digital and architectural projects.||Combines architectural thinking, lighting, and material craft with modern product aesthetics.||Leads 3D visualization, visual direction, and high-impact brand presentation.',
+    bio_kg:
+      'Санарип жана архитектуралык долбоорлор үчүн фотореалисттик 3D-архитектура, мейкиндик концепттерин жана визуалдык дизайн жаратат.||Архитектуралык ой жүгүртүүнү, жарык жана материалдар менен иштөөнү заманбап продукт эстетикасы менен айкалыштырат.||3D-визуализацияга, арт-багытка жана бренддин көркөм берилишине жооп берет.',
+    photoUrl: `/assets/team-4.jpg?v=${TEAM_PHOTO_VERSION}`,
     handle: 'zero.digital.tm',
     socialUrl: 'https://www.instagram.com/zero.digital.tm/',
   },
