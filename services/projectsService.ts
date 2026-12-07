@@ -521,8 +521,8 @@ const TEMPLATE_TEAM: RawSheetTeamMember[] = [
   },
   {
     id: 'team-4',
-    name_ru: 'Ырыскелди Дуйшонбеков',
-    name_en: 'Yryskeldi Duishonbekov',
+    name_ru: 'Ырыскелди Дуйшенбеков',
+    name_en: 'Yryskeldi Duishenbekov',
     name_kg: 'Ырыскелди Дүйшөнбеков',
     role_ru: '3D-архитектор\nДизайнер',
     role_en: '3D Architect\nDesigner',
