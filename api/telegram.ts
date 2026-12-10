@@ -1,5 +1,4 @@
 import crypto from 'node:crypto';
-import { GoogleGenAI } from '@google/genai';
 
 const PROJECTS_SPREADSHEET_ID = '1mZz0344RMs-UEoyb5cTD4fSPQcMGFPWK75RH6ThiBYQ';
 const PROJECTS_GID = '0';
@@ -480,22 +479,48 @@ ${casesSummary}
   • WhatsApp: https://wa.me/905015515482
   • Instagram: https://www.instagram.com/zero.digital.tm/`;
 
-  const ai = new GoogleGenAI({ apiKey });
-  const result = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
-    contents: userText,
-    config: {
-      systemInstruction: systemPrompt,
-      temperature: 0.4,
-      thinkingConfig: { thinkingBudget: 0 },
-    },
-  });
+  const trimmedKey = apiKey.trim();
+  const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
 
-  const text = (result.text || '').trim();
-  if (!text) {
-    throw new Error('Empty AI response');
+  for (const model of models) {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': trimmedKey,
+        },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemPrompt }],
+          },
+          contents: [
+            {
+              role: 'user',
+              parts: [{ text: userText }],
+            },
+          ],
+          generationConfig: {
+            temperature: 0.4,
+          },
+        }),
+        signal: AbortSignal.timeout(12000),
+      }
+    );
+
+    if (!response.ok) {
+      continue;
+    }
+
+    const data = await response.json();
+    const text = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+    if (text) {
+      return escapeHtml(text.slice(0, 3500));
+    }
   }
-  return escapeHtml(text.slice(0, 3500));
+
+  throw new Error('All Gemini models failed');
 }
 
 function buildSmartFallbackReply(text: string, cases: CachedCase[], lang: BotLang): { html: string; withKeyboard: boolean } {
