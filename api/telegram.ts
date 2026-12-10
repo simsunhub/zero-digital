@@ -487,13 +487,33 @@ ${casesSummary}
     config: {
       systemInstruction: systemPrompt,
       temperature: 0.4,
-      maxOutputTokens: 500,
+      thinkingConfig: { thinkingBudget: 0 },
     },
   });
 
   const text = (result.text || '').trim();
-  if (!text) return buildContactText(lang);
+  if (!text) {
+    throw new Error('Empty AI response');
+  }
   return escapeHtml(text.slice(0, 3500));
+}
+
+function buildSmartFallbackReply(text: string, cases: CachedCase[], lang: BotLang): { html: string; withKeyboard: boolean } {
+  const lower = text.toLowerCase();
+
+  if (/(команд|разработчик|адис|кто у вас|кто работ|кимдер|team|founder|основател)/i.test(lower)) {
+    return { html: buildTeamText(lang), withKeyboard: true };
+  }
+  if (/(цен|стоит|прайс|услуг|канча|баа|кызмат|сайт|приложен|тиркеме|бот|ai|ии|3d|дизайн|маркетинг|price|cost|service|app|web)/i.test(lower)) {
+    return { html: buildServicesText(lang), withKeyboard: true };
+  }
+  if (/(кейс|проект|работ|портфол|долбоор|suiunchu|case|portfolio|work)/i.test(lower)) {
+    return { html: buildCasesText(cases, lang), withKeyboard: true };
+  }
+  if (/^(привет|здравствуй|салам|ассалому|hello|hi|hey)\b/i.test(lower)) {
+    return { html: buildWelcomeText(lang), withKeyboard: true };
+  }
+  return { html: buildContactText(lang), withKeyboard: true };
 }
 
 function isValidWebhookSecret(req: any): boolean {
@@ -633,10 +653,13 @@ export default async function handler(req: any, res: any) {
 
     const cases = await getLatestCases();
     let replyHtml: string;
+    let attachKeyboard = false;
     try {
       replyHtml = await generateAiReply(rawText, cases, lang);
     } catch {
-      replyHtml = buildContactText(lang);
+      const fb = buildSmartFallbackReply(rawText, cases, lang);
+      replyHtml = fb.html;
+      attachKeyboard = fb.withKeyboard;
     }
 
     await tgApi(botToken, 'sendMessage', {
@@ -644,6 +667,7 @@ export default async function handler(req: any, res: any) {
       text: replyHtml,
       parse_mode: 'HTML',
       disable_web_page_preview: true,
+      ...(attachKeyboard ? { reply_markup: getMainKeyboard(lang) } : {}),
     });
 
     // Optional lead alert to founder/admin chat if TELEGRAM_ADMIN_CHAT_ID is set
